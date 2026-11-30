@@ -28,6 +28,7 @@ w.addSpacer(10);const bar=w.addStack();bar.backgroundColor=new Color(C.line);bar
 const fill=bar.addStack();fill.backgroundColor=new Color(p.eating?C.orange:C.green);fill.size=new Size(140*progress,7);fill.cornerRadius=5;
 w.addSpacer(8);const pct=w.addText(Math.round(progress*100)+"% · "+(p.eating?"8 órás ablak":"16 órás böjt"));pct.font=Font.systemFont(11);pct.textColor=new Color(C.muted);
 w.addSpacer(4);const next=w.addText((p.eating?"Ablak vége: ":"Böjt vége: ")+p.phaseEnd.toLocaleTimeString("hu-HU",{hour:"2-digit",minute:"2-digit"}));next.font=Font.semiboldSystemFont(12);next.textColor=new Color(C.text);
-// No URL assigned: widget taps should run the Scriptable script, not open the web app.
+// Tap the widget to open the PWA settings directly.
+w.url = "https://zergebalu-collab.github.io/chatgpt-test/";
 w.refreshAfterDate=new Date(Date.now()+5*60*1000);
 if(config.runsInWidget)Script.setWidget(w);else await w.presentMedium();Script.complete();
