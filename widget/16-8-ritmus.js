@@ -16,13 +16,12 @@ function phaseInfo(now){
 const now=new Date(),p=phaseInfo(now),progress=Math.max(0,Math.min(1,(now-p.phaseStart)/(p.phaseEnd-p.phaseStart)));
 const w=new ListWidget();w.backgroundColor=new Color(C.bg);w.setPadding(16,16,16,16);
 const top=w.addText("◷  16:8 RITMUS");top.font=Font.boldSystemFont(14);top.textColor=new Color(C.muted);
-w.addSpacer(8);const state=w.addText(p.eating?"ÉTKEZÉSI ABLAK":"BÖJTÖLSZ");state.font=Font.boldSystemFont(13);state.textColor=new Color(p.eating?C.orange:C.green);
+w.addSpacer(8);const state=w.addText(p.eating?"ÉTKEZÉSI ABLAK":"BÖJT");state.font=Font.boldSystemFont(13);state.textColor=new Color(p.eating?C.orange:C.green);
 w.addSpacer(5);
-// Stable numeric countdown instead of iOS timer style, which can truncate in widgets.
-const remaining=Math.max(0,Math.floor((p.phaseEnd-now)/1000));
-const hours=Math.floor(remaining/3600), minutes=Math.floor((remaining%3600)/60);
-const timer=w.addText(String(hours).padStart(2,"0")+":"+String(minutes).padStart(2,"0"));
+// Dynamic iOS countdown: updates on-device rather than remaining stale until widget refresh.
+const timer=w.addDate(p.phaseEnd);
 timer.font=Font.boldSystemFont(34);timer.textColor=new Color(C.text);
+timer.applyTimerStyle();
 w.addSpacer(4);const sub=w.addText(p.eating?"az ablak végéig":"a böjt végéig");sub.font=Font.systemFont(12);sub.textColor=new Color(C.muted);
 w.addSpacer(10);const bar=w.addStack();bar.backgroundColor=new Color(C.line);bar.cornerRadius=5;bar.size=new Size(0,7);bar.clipsToBounds=true;
 const fill=bar.addStack();fill.backgroundColor=new Color(p.eating?C.orange:C.green);fill.size=new Size(140*progress,7);fill.cornerRadius=5;
