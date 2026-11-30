@@ -1,6 +1,7 @@
 // 16:8 Ritmus Widget – Scriptable
-// Az étkezési ablak kezdete: HH:mm
-const EATING_START = "12:00";
+// Widget szerkesztése > Parameter: az étkezési ablak kezdete (HH:mm), pl. 12:00.
+// Ha a Parameter üres, 12:00 az alapértelmezés.
+const EATING_START = (args.widgetParameter || "12:00").trim();
 const FAST_HOURS = 16, EAT_HOURS = 8;
 const C = {bg:"#0c100e",green:"#65d78d",orange:"#ffc987",text:"#f2f6f1",muted:"#9ba99f",line:"#303b34"};
 function phaseInfo(now){
