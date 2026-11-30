@@ -1,16 +1,11 @@
 {
-  "name": "16:8 Böjtkövető",
-  "short_name": "Böjtkövető",
+  "name": "16:8 Ritmus – Böjtkövető",
+  "short_name": "16:8 Ritmus",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#0b1220",
-  "theme_color": "#111827",
-  "description": "Egyszerű 16:8 böjt-követő",
-  "icons": [
-    {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml"
-    }
-  ]
+  "background_color": "#0c100e",
+  "theme_color": "#101613",
+  "description": "Letisztult 16:8 böjtkövető.",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml"}]
 }
