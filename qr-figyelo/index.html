@@ -25,7 +25,7 @@ p{color:#5d6875;line-height:1.5}a{color:#1769aa}
   // Rövid várakozás biztosítja, hogy a mérési kérés elinduljon az átirányítás előtt.
   const fallback=setTimeout(go,2200);
   const tracker=document.querySelector('script[data-goatcounter]');
-  tracker.addEventListener('load',()=>{setTimeout(()=>{clearTimeout(fallback);go()},500),{once:true});
+  tracker.addEventListener('load',()=>{setTimeout(()=>{clearTimeout(fallback);go()},500)},{once:true});
   tracker.addEventListener('error',()=>{clearTimeout(fallback);go()},{once:true});
   window.addEventListener('pagehide',()=>clearTimeout(fallback),{once:true});
 })();
