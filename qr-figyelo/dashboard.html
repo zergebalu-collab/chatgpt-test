@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Skoda Superb – QR-statisztika</title>
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;margin:0;padding:2rem 1rem;background:#f4f6f8;color:#17202a}main{max-width:42rem;margin:auto}h1{font-size:1.7rem}.card{background:white;border-radius:1rem;padding:1.5rem;box-shadow:0 8px 32px #0000000d}.number{font-size:3.5rem;font-weight:750;line-height:1.2;margin:.4rem 0}.muted{color:#647181}button{border:0;border-radius:.6rem;padding:.7rem 1rem;background:#17202a;color:white;font-size:1rem;cursor:pointer}a{color:#1769aa;overflow-wrap:anywhere}.small{font-size:.9rem;line-height:1.5}
+</style></head><body><main>
+<h1>Skoda Superb – QR-statisztika</h1>
+<section class="card"><div class="muted">Összes QR-megnyitás</div><div class="number" id="total" aria-live="polite">…</div><div class="muted" id="updated">Adatok betöltése…</div><p><button id="refresh" type="button">Frissítés</button></p></section>
+<p class="small muted">Ez a szám a QR-átirányító oldal megnyitásait méri, nem a Használtautó.hu belső hirdetésmegtekintéseit. A számláló nyilvános, és a külső CounterAPI szolgáltatás elérhetőségétől függ.</p>
+<p><a href="https://www.hasznaltauto.hu/szemelyauto/skoda/superb/skoda_superb_combi_1.5_tsi_act_style_dsg_1_tulajdonos_magyarorszagi_dsg_style_ulesfutes_elol-hatul_elektr-23135043" target="_blank" rel="noopener">Eredeti hirdetés megnyitása</a></p>
+</main>
+<script>
+const endpoint="https://counterapi.com/api/skoda-superb-23135043-qr-zergebalu/view/qr-scans?readOnly=true";
+async function loadCount(){const total=document.getElementById("total"),updated=document.getElementById("updated");total.textContent="…";try{const r=await fetch(endpoint,{cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status);const d=await r.json();if(typeof d.value!=="number")throw new Error("Invalid response");total.textContent=new Intl.NumberFormat("hu-HU").format(d.value);updated.textContent="Utoljára frissítve: "+new Date().toLocaleString("hu-HU")}catch(e){total.textContent="Nem elérhető";updated.textContent="A számláló szolgáltatás nem válaszolt. Próbáld újra később."}}
+document.getElementById("refresh").addEventListener("click",loadCount);loadCount();
+</script></body></html>
