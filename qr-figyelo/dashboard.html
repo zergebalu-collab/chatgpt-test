@@ -1,51 +1,34 @@
 <!doctype html>
-<html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Skoda Superb – saját statisztika</title>
+<html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Skoda Superb – QR-statisztika</title>
 <style>
-*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;margin:0;padding:20px;background:#f2f4f7;color:#18212b}main{max-width:760px;margin:auto}h1{font-size:1.55rem}.card{background:#fff;border-radius:14px;padding:16px;margin:14px 0;box-shadow:0 3px 14px #0001}.muted{color:#667085;line-height:1.5}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metric{background:#f5f7fa;border-radius:10px;padding:14px}.metric b{display:block;font-size:1.8rem;margin-top:4px}label{display:block;font-weight:600;margin:12px 0 5px}input{width:100%;padding:12px;border:1px solid #bbc2cc;border-radius:8px;font-size:1rem}button{border:0;border-radius:8px;background:#1459a6;color:#fff;padding:12px 16px;font-size:1rem;margin-top:12px}button.secondary{background:#596579}.error{color:#b42318}.section{margin-top:20px}ul{padding-left:22px}li{margin:6px 0}.note{font-size:.88rem}@media(max-width:420px){.metric b{font-size:1.45rem}}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;margin:0;padding:18px;background:#f2f4f7;color:#18212b}main{max-width:780px;margin:auto}h1{font-size:1.55rem}.card{background:#fff;border-radius:14px;padding:16px;margin:14px 0;box-shadow:0 3px 14px #0001}.muted{color:#667085;line-height:1.5}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metric{background:#f5f7fa;border-radius:10px;padding:14px}.metric b{display:block;font-size:1.8rem;margin-top:4px}.section{margin-top:20px}.bar{height:9px;background:#e6eaf0;border-radius:8px;overflow:hidden;margin-top:5px}.bar span{display:block;height:100%;background:#2863aa}.rowstat{margin:12px 0}.rowstat small{color:#667085}.error{color:#b42318}.ok{color:#16794b}.note{font-size:.88rem}
 </style></head><body><main>
 <h1>Skoda Superb – QR-statisztika</h1>
-<p class="muted">Saját GitHub Pages vezérlőpult. Az adatok a GoatCounter-fiókodból töltődnek be, de ezen az oldalon jelennek meg.</p>
+<p class="muted">Saját GitHub Pages vezérlőpult. Az adatok automatikusan frissülnek a GitHub Actions háttérfolyamatán keresztül.</p>
 <section class="card">
-<h2>Kapcsolódás</h2>
-<p class="muted">A GoatCounterben hozz létre egy API-kulcsot: fiókmenü → API. A kulcsot csak itt, a saját böngésződben add meg. Nem kerül a GitHub-kódba.</p>
-<label for="token">GoatCounter API-kulcs</label><input id="token" type="password" autocomplete="off" placeholder="Illeszd be az API-kulcsot">
-<label for="start">Kezdő dátum</label><input id="start" type="date">
-<label for="end">Záró dátum</label><input id="end" type="date">
-<button id="load">Statisztikák betöltése</button><button class="secondary" id="clear">Kulcs törlése erről az eszközről</button>
-<p id="status" class="muted" role="status">Az API-kulcs nincs eltárolva. Betöltéskor csak a memóriában használjuk.</p>
+<div class="grid">
+<div class="metric">Összes látogatás<b id="total">–</b></div>
+<div class="metric">QR-átirányító látogatásai<b id="qr">–</b></div>
+<div class="metric">Egyedi látogatók<b id="unique">–</b></div>
+<div class="metric">Adatok frissítve<b id="updated" style="font-size:1rem">–</b></div>
+</div>
+<p id="status" class="muted" role="status">Statisztikák betöltése…</p>
 </section>
 <section class="card">
-<h2>Összesítés</h2><div class="grid">
-<div class="metric">Összes látogatás<b id="total">–</b></div><div class="metric">QR-oldal látogatásai<b id="qr">–</b></div>
-</div>
-<div class="section"><h3>Napi forgalom</h3><ul id="daily"><li>Még nincs betöltve.</li></ul></div>
-<div class="section"><h3>Böngészők</h3><ul id="browsers"><li>–</li></ul></div>
-<div class="section"><h3>Operációs rendszerek</h3><ul id="systems"><li>–</li></ul></div>
-<div class="section"><h3>Helyszínek</h3><ul id="locations"><li>–</li></ul></div>
-<div class="section"><h3>Nyelvek</h3><ul id="languages"><li>–</li></ul></div>
-<div class="section"><h3>Hivatkozási források</h3><ul id="refs"><li>–</li></ul></div>
-<p class="muted note">A földrajzi hely IP-alapú, hozzávetőleges ország/régió, nem GPS. Csak az engedélyezett és rendelkezésre álló kategóriák jelennek meg.</p>
-</section></main>
+<h2>Napi forgalom</h2><div id="daily" class="muted">–</div>
+<div class="section"><h2>Böngészők</h2><div id="browsers">–</div></div>
+<div class="section"><h2>Operációs rendszerek</h2><div id="systems">–</div></div>
+<div class="section"><h2>Helyszínek</h2><div id="locations">–</div></div>
+<div class="section"><h2>Nyelvek</h2><div id="languages">–</div></div>
+<div class="section"><h2>Képernyőméretek</h2><div id="sizes">–</div></div>
+<div class="section"><h2>Hivatkozási források</h2><div id="toprefs">–</div></div>
+<p class="muted note">A földrajzi hely IP-alapú, hozzávetőleges ország/régió, nem GPS. Az adatok legfeljebb óránként frissülnek. A dashboard és az összesített JSON-adat nyilvánosan elérhető; az API-kulcs nem kerül a weboldalba.</p>
+</section>
+</main>
 <script>
-const base="https://skodasuperbqr.goatcounter.com/api/v0", $=id=>document.getElementById(id);
-const fmt=n=>new Intl.NumberFormat("hu-HU").format(Number(n)||0);
-function list(id,items){$(id).replaceChildren();if(!items||!items.length){$(id).innerHTML="<li>Nincs adat vagy az adatgyűjtés ki van kapcsolva.</li>";return;}for(const x of items.slice(0,8)){const li=document.createElement("li");li.textContent=(x.name||x.path||x.day||"Adat")+": "+fmt(x.count??x.daily??0);$(id).appendChild(li);}}
-async function api(path,token){const r=await fetch(base+path,{headers:{"Authorization":"Bearer "+token,"Content-Type":"application/json"}});if(!r.ok)throw new Error("API hiba ("+r.status+"). Ellenőrizd az API-kulcsot és annak jogosultságát.");return r.json();}
-$("load").onclick=async()=>{const token=$("token").value.trim();if(!token){$("status").textContent="Add meg az API-kulcsot.";return;}
-const start=$("start").value?new Date($("start").value+"T00:00:00Z").toISOString():new Date(Date.now()-7*864e5).toISOString();
-const end=$("end").value?new Date($("end").value+"T23:00:00Z").toISOString():new Date().toISOString();
-$("status").textContent="Adatok lekérése…";
-try{const q="?start="+encodeURIComponent(start)+"&end="+encodeURIComponent(end);
-const [total,hits,browsers,systems,locations,languages,refs]=await Promise.all([
-api("/stats/total"+q,token),api("/stats/hits"+q,token),api("/stats/browsers"+q,token),api("/stats/systems"+q,token),api("/stats/locations"+q,token),api("/stats/languages"+q,token),api("/stats/toprefs"+q,token)]);
-$("total").textContent=fmt(total.total);
-const hitRows=hits.hits||hits.stats||[];
-const qrHit=hitRows.find(x=>x.path==="/qr/skoda-superb"||x.path==="/qr-figyelo/");
-$("qr").textContent=qrHit?fmt(qrHit.count):"0";
-list("daily",(total.stats||[]).slice(-14).map(x=>({day:x.day,count:x.daily})));
-list("browsers",browsers.stats);list("systems",systems.stats);list("locations",locations.stats);list("languages",languages.stats);list("refs",refs.stats);
-$("status").textContent="Sikeres frissítés: "+new Date().toLocaleString("hu-HU");
-}catch(e){$("status").textContent=e.message+" Ha CORS-hiba jelentkezik, GitHub Actions közvetítőre lesz szükség."; $("status").className="error";}};
-$("clear").onclick=()=>{$("token").value="";$("status").textContent="A kulcs törölve erről az eszközről.";};
-const now=new Date(),week=new Date(Date.now()-7*864e5);$("start").value=week.toISOString().slice(0,10);$("end").value=now.toISOString().slice(0,10);
+const $=id=>document.getElementById(id), fmt=n=>new Intl.NumberFormat("hu-HU").format(Number(n)||0);
+function renderList(id,items){const el=$(id);el.replaceChildren();if(!Array.isArray(items)||!items.length){el.textContent="Nincs adat.";return;}
+const max=Math.max(1,...items.map(x=>Number(x.count)||0));for(const item of items.slice(0,10)){const wrap=document.createElement("div");wrap.className="rowstat";const label=document.createElement("div");label.textContent=(item.name||item.path||item.day||"Egyéb")+" – "+fmt(item.count);const bar=document.createElement("div");bar.className="bar";const span=document.createElement("span");span.style.width=Math.max(1,(Number(item.count)||0)/max*100)+"%";bar.appendChild(span);wrap.append(label,bar);el.appendChild(wrap);}}
+async function load(){try{const r=await fetch("./data.json?ts="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error("Az adatfájl még nem készült el ("+r.status+").");const d=await r.json();$("total").textContent=fmt(d.total?.total);$("qr").textContent=fmt(d.qr?.count);$("unique").textContent=fmt(d.qr?.count_unique);$("updated").textContent=d.generated_at?new Date(d.generated_at).toLocaleString("hu-HU"):"–";renderList("daily",(d.total?.stats||[]).map(x=>({day:x.day,count:x.daily})));for(const k of ["browsers","systems","locations","languages","sizes","toprefs"])renderList(k,d[k]?.stats||[]);$("status").textContent="Az adatok sikeresen betöltve.";$("status").className="ok";}catch(e){$("status").textContent=e.message+" A GitHub Actions munkafolyamat első sikeres futása után frissítsd az oldalt.";$("status").className="error";}}
+load();
 </script></body></html>
