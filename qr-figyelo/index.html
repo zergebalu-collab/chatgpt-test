@@ -16,14 +16,36 @@ p{color:#5d6875;line-height:1.5}a{color:#1769aa}
 </main>
 <script>
 (() => {
-  const target="https://www.hasznaltauto.hu/szemelyauto/skoda/superb/skoda_superb_combi_1.5_tsi_act_style_dsg_1_tulajdonos_magyarorszagi_dsg_style_ulesfutes_elol-hatul_elektr-23135043";
-  const counter="https://counterapi.com/api/skoda-superb-23135043-qr-zergebalu/view/qr-scans";
-  let redirected=false;
-  const go=()=>{if(redirected)return;redirected=true;window.location.replace(target)};
-  const fallback=setTimeout(go,1800);
-  fetch(counter,{method:"GET",mode:"cors",cache:"no-store"})
-    .then(r=>{if(!r.ok)throw new Error("Counter request failed");return r.json()})
-    .then(()=>{clearTimeout(fallback);go()})
-    .catch(()=>{document.getElementById("status").textContent="A számláló most nem érhető el; a hirdetés megnyitása…";clearTimeout(fallback);go()});
+  const target = "https://www.hasznaltauto.hu/szemelyauto/skoda/superb/skoda_superb_combi_1.5_tsi_act_style_dsg_1_tulajdonos_magyarorszagi_dsg_style_ulesfutes_elol-hatul_elektr-23135043";
+  // A GoatCounter-fiók létrehozása után ezt a kódot kell behelyettesíteni.
+  const goatCounterCode = "ADD_GOATCOUNTER_SITE_CODE";
+  let redirected = false;
+  const go = () => { if (!redirected) { redirected = true; window.location.replace(target); } };
+  const fallback = setTimeout(go, 2500);
+
+  if (!goatCounterCode || goatCounterCode === "ADD_GOATCOUNTER_SITE_CODE") {
+    document.getElementById("status").textContent = "A statisztika beállítása folyamatban; továbbítás…";
+    clearTimeout(fallback); go(); return;
+  }
+
+  const script = document.createElement("script");
+  script.src = "https://gc.zgo.at/count.js";
+  script.async = true;
+  script.dataset.goatcounter = "https://" + goatCounterCode + ".goatcounter.com/count";
+  script.dataset.goatcounterSettings = JSON.stringify({no_onload:true});
+  script.onload = () => {
+    try {
+      if (window.goatcounter && typeof window.goatcounter.count === "function") {
+        window.goatcounter.count({
+          path: "/qr/skoda-superb",
+          title: "Skoda Superb – QR-kód az autóról",
+          referrer: document.referrer || "QR-kód / közvetlen megnyitás"
+        });
+      }
+    } catch (e) {}
+    setTimeout(() => { clearTimeout(fallback); go(); }, 650);
+  };
+  script.onerror = () => { clearTimeout(fallback); go(); };
+  document.head.appendChild(script);
 })();
 </script></body></html>
