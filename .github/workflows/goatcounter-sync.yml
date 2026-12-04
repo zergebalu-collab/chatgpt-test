@@ -1,0 +1,72 @@
+name: GoatCounter analytics sync
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 * * * *"
+permissions:
+  contents: write
+concurrency:
+  group: goatcounter-analytics-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Fetch GoatCounter statistics
+        env:
+          GOATCOUNTER_API_TOKEN: ${{ secrets.GOATCOUNTER_API_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "${GOATCOUNTER_API_TOKEN:-}" ]; then
+            echo "::error::Missing repository secret GOATCOUNTER_API_TOKEN"
+            exit 1
+          fi
+          API="https://skodasuperbqr.goatcounter.com/api/v0"
+          START="$(date -u -d '30 days ago' '+%Y-%m-%dT00:00:00Z')"
+          END="$(date -u '+%Y-%m-%dT%H:00:00Z')"
+          fetch() {
+            curl --fail --silent --show-error \
+              -H "Authorization: Bearer ${GOATCOUNTER_API_TOKEN}" \
+              -H "Content-Type: application/json" \
+              "${API}/$1?start=${START}&end=${END}&limit=100&path_by_name=true"
+          }
+          mkdir -p qr-figyelo
+          TOTAL="$(fetch 'stats/total')"
+          HITS="$(fetch 'stats/hits')"
+          BROWSERS="$(fetch 'stats/browsers')"
+          SYSTEMS="$(fetch 'stats/systems')"
+          LOCATIONS="$(fetch 'stats/locations')"
+          LANGUAGES="$(fetch 'stats/languages')"
+          SIZES="$(fetch 'stats/sizes')"
+          TOPREFS="$(fetch 'stats/toprefs')"
+          printf '%s\n' "$TOTAL" | jq -e '.total' >/dev/null
+          printf '%s\n' "$HITS" | jq -e '.hits or .stats' >/dev/null
+          QR="$(printf '%s\n' "$HITS" | jq '(.hits // .stats // []) | map(select(.path == "/qr/skoda-superb" or .path == "/qr-figyelo/")) | first // {count:0,count_unique:0}')"
+          jq -n \
+            --arg generated_at "$(date -u '+%Y-%m-%dT%H:%M:%SZ')" \
+            --argjson total "$TOTAL" \
+            --argjson qr "$QR" \
+            --argjson browsers "$BROWSERS" \
+            --argjson systems "$SYSTEMS" \
+            --argjson locations "$LOCATIONS" \
+            --argjson languages "$LANGUAGES" \
+            --argjson sizes "$SIZES" \
+            --argjson toprefs "$TOPREFS" \
+            '{generated_at:$generated_at,total:$total,qr:$qr,browsers:$browsers,systems:$systems,locations:$locations,languages:$languages,sizes:$sizes,toprefs:$toprefs}' \
+            > qr-figyelo/data.json
+      - name: Publish updated statistics
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- qr-figyelo/data.json; then
+            echo "Statistics unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add qr-figyelo/data.json
+          git commit -m "Update GoatCounter analytics data"
+          git push
