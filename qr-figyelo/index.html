@@ -9,7 +9,7 @@ body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh;ma
 main{max-width:28rem;margin:1.5rem;padding:2rem;background:white;border-radius:1rem;text-align:center;box-shadow:0 8px 32px #00000012}
 p{color:#5d6875;line-height:1.5}a{color:#1769aa}
 </style>
-<script data-goatcounter="https://skodasuperbqr.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://skodasuperbqr.goatcounter.com/count" data-goatcounter-settings='{"no_onload":true}' async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body><main>
 <h1>Skoda Superb</h1><p>A hirdetést megnyitjuk. Egy pillanat…</p>
@@ -21,11 +21,10 @@ p{color:#5d6875;line-height:1.5}a{color:#1769aa}
   const target="https://www.hasznaltauto.hu/szemelyauto/skoda/superb/skoda_superb_combi_1.5_tsi_act_style_dsg_1_tulajdonos_magyarorszagi_dsg_style_ulesfutes_elol-hatul_elektr-23135043";
   let redirected=false;
   const go=()=>{if(redirected)return;redirected=true;window.location.replace(target)};
-  // A GoatCounter alapértelmezett oldalmegtekintés-mérése a script betöltésekor fut.
-  // Rövid várakozás biztosítja, hogy a mérési kérés elinduljon az átirányítás előtt.
+  // Egyedi, állandó útvonalat rögzítünk, hogy a QR-forgalom külön mérhető legyen.
   const fallback=setTimeout(go,2200);
   const tracker=document.querySelector('script[data-goatcounter]');
-  tracker.addEventListener('load',()=>{setTimeout(()=>{clearTimeout(fallback);go()},500)},{once:true});
+  tracker.addEventListener('load',()=>{try{if(window.goatcounter&&typeof window.goatcounter.count==='function'){window.goatcounter.count({path:'/qr/skoda-superb',title:'Skoda Superb QR-kod',referrer:document.referrer||'QR-kod / kozvetlen'});}}catch(e){}setTimeout(()=>{clearTimeout(fallback);go()},700)},{once:true});
   tracker.addEventListener('error',()=>{clearTimeout(fallback);go()},{once:true});
   window.addEventListener('pagehide',()=>clearTimeout(fallback),{once:true});
 })();
