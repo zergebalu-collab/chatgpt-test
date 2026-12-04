@@ -1,5 +1,11 @@
 name: GoatCounter analytics sync
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/goatcounter-sync.yml"
+      - "qr-figyelo/**"
   workflow_dispatch:
   schedule:
     - cron: "17 * * * *"
